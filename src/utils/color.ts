@@ -1,0 +1,15 @@
+export type Color =
+  | "red"
+  | "orange"
+  | "yellow"
+  | "lime"
+  | "green"
+  | "emerald"
+  | "teal"
+  | "blue"
+  | "purple"
+  | "pink"
+  | "rose"
+  | "slate"
+  | "zinc"
+  | "stone";
