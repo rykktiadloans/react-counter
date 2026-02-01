@@ -231,6 +231,78 @@ export const useCounterStore = create(
             return { prevId: prevId + 2 };
           });
         },
+
+        reset(id: number) {
+          const counter = this.getById.bind(this)(id);
+          if (counter.type != "primitive") {
+            throw new Error("Counter must be primitive: " + counter.id);
+          }
+
+          this.patch(id, { ...initialCounter, id: counter.id });
+        },
+
+        delete(id: number) {
+          function getParent(id: number, counter: Counter): Counter | boolean {
+            if (counter.id == id) {
+              return true;
+            }
+
+            if (counter.type == "primitive") {
+              return false;
+            }
+
+            if (counter.type == "vertical") {
+              const ret = [
+                getParent(id, counter.bottom),
+                getParent(id, counter.top),
+              ];
+              if (ret.includes(true)) {
+                return counter;
+              }
+              return ret[0] || ret[1];
+            }
+
+            if (counter.type == "horizontal") {
+              const ret = [
+                getParent(id, counter.left),
+                getParent(id, counter.right),
+              ];
+              if (ret.includes(true)) {
+                return counter;
+              }
+              return ret[0] || ret[1];
+            }
+
+            return false;
+          }
+
+          const counter = this.getById.bind(this)(id);
+          if (counter.type != "primitive") {
+            throw new Error("Counter with id: " + id + " is not primitive");
+          }
+
+          const parent = getParent(id, get().counters);
+          if (typeof parent == "boolean") {
+            throw new Error("No parent could be found id: " + id);
+          }
+
+          if (parent.type == "primitive") {
+            throw new Error(`Counter with ID ${parent.id} cannot be primitive`);
+          }
+
+          const children =
+            parent.type == "vertical"
+              ? [parent.top, parent.bottom]
+              : [parent.left, parent.right];
+
+          const remainingChild = children.filter((child) => child.id != id)[0];
+
+          this.patch(parent.id, remainingChild);
+        },
+
+        isParent(id: number) {
+          return this.getById.bind(this)(id).id == get().counters.id;
+        },
       }),
     ),
 

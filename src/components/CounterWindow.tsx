@@ -12,6 +12,8 @@ export const CounterWindow: FC<Props> = ({ counterId }: Props) => {
   const store = useCounterStore();
   const counter = store.getById(counterId);
 
+  const isParent = store.isParent(counterId);
+
   const handleIncrease = (event: MouseEvent<HTMLButtonElement>) => {
     event.currentTarget.blur();
     store.increase(counterId);
@@ -40,6 +42,16 @@ export const CounterWindow: FC<Props> = ({ counterId }: Props) => {
 
   const handleChangeName = (event: React.ChangeEvent<HTMLInputElement>) => {
     store.changeName(counterId, event.currentTarget.value);
+  };
+
+  const handleReset = (event: MouseEvent<HTMLButtonElement>) => {
+    event.currentTarget.blur();
+    store.reset(counterId);
+  };
+
+  const handleClose = (event: MouseEvent<HTMLButtonElement>) => {
+    event.currentTarget.blur();
+    store.delete(counterId);
   };
 
   useEffect(() => {
@@ -115,6 +127,16 @@ export const CounterWindow: FC<Props> = ({ counterId }: Props) => {
       <div className="absolute top-3 left-3 flex flex-row gap-3">
         <KeySelector isIncrease={true} counterId={counterId} />
         <KeySelector isIncrease={false} counterId={counterId} />
+      </div>
+      <div className="absolute top-3 right-3">
+        <Button color="red" onClick={handleClose} disabled={isParent}>
+          Close
+        </Button>
+      </div>
+      <div className="absolute bottom-3 left-3">
+        <Button color="orange" onClick={handleReset}>
+          Reset
+        </Button>
       </div>
       <div className="flex flex-col gap-3 items-center">
         <TextInput value={counter.name} onChange={handleChangeName} />

@@ -1,17 +1,32 @@
-import { useContext, type FC, type MouseEventHandler, type ReactNode } from "react";
+import {
+  useContext,
+  type FC,
+  type MouseEventHandler,
+  type ReactNode,
+} from "react";
 import type { Color } from "../utils/color";
 import { ThemeContext } from "../contexts/ThemeContext";
 import type { Size } from "../utils/size";
 
 interface Props {
-  onClick?: MouseEventHandler<HTMLButtonElement>
+  onClick?: MouseEventHandler<HTMLButtonElement>;
   color?: Color;
   size?: Size;
   children?: ReactNode;
+  disabled?: boolean;
 }
 
 function getClasses(color: Color, size: Size): string {
-  const classes = ["rounded-full", "px-3", "w-fit", "h-fit"];
+  const classes = [
+    "rounded-full",
+    "px-3",
+    "w-fit",
+    "h-fit",
+    "disabled:bg-white",
+    "disabled:border",
+    "disabled:border-zinc-400",
+    "disabled:text-zinc-600"
+  ];
 
   switch (size) {
     case "base":
@@ -51,11 +66,7 @@ function getClasses(color: Color, size: Size): string {
 
   switch (color) {
     case "red":
-      classes.push(
-        "bg-red-400",
-        "hover:bg-red-300",
-        "focus:bg-red-600",
-      );
+      classes.push("bg-red-400", "hover:bg-red-300", "focus:bg-red-600");
       break;
     case "orange":
       classes.push(
@@ -72,18 +83,10 @@ function getClasses(color: Color, size: Size): string {
       );
       break;
     case "lime":
-      classes.push(
-        "bg-lime-400",
-        "hover:bg-lime-300",
-        "focus:bg-lime-600",
-      );
+      classes.push("bg-lime-400", "hover:bg-lime-300", "focus:bg-lime-600");
       break;
     case "green":
-      classes.push(
-        "bg-green-400",
-        "hover:bg-green-300",
-        "focus:bg-green-600",
-      );
+      classes.push("bg-green-400", "hover:bg-green-300", "focus:bg-green-600");
       break;
     case "emerald":
       classes.push(
@@ -93,18 +96,10 @@ function getClasses(color: Color, size: Size): string {
       );
       break;
     case "teal":
-      classes.push(
-        "bg-teal-400",
-        "hover:bg-teal-300",
-        "focus:bg-teal-600",
-      );
+      classes.push("bg-teal-400", "hover:bg-teal-300", "focus:bg-teal-600");
       break;
     case "blue":
-      classes.push(
-        "bg-blue-400",
-        "hover:bg-blue-300",
-        "focus:bg-blue-600",
-      );
+      classes.push("bg-blue-400", "hover:bg-blue-300", "focus:bg-blue-600");
       break;
     case "purple":
       classes.push(
@@ -114,39 +109,19 @@ function getClasses(color: Color, size: Size): string {
       );
       break;
     case "pink":
-      classes.push(
-        "bg-pink-400",
-        "hover:bg-pink-300",
-        "focus:bg-pink-600",
-      );
+      classes.push("bg-pink-400", "hover:bg-pink-300", "focus:bg-pink-600");
       break;
     case "rose":
-      classes.push(
-        "bg-rose-400",
-        "hover:bg-rose-300",
-        "focus:bg-rose-600",
-      );
+      classes.push("bg-rose-400", "hover:bg-rose-300", "focus:bg-rose-600");
       break;
     case "slate":
-      classes.push(
-        "bg-slate-400",
-        "hover:bg-slate-300",
-        "focus:bg-slate-600",
-      );
+      classes.push("bg-slate-400", "hover:bg-slate-300", "focus:bg-slate-600");
       break;
     case "zinc":
-      classes.push(
-        "bg-slate-400",
-        "hover:bg-slate-300",
-        "focus:bg-slate-600",
-      );
+      classes.push("bg-slate-400", "hover:bg-slate-300", "focus:bg-slate-600");
       break;
     case "stone":
-      classes.push(
-        "bg-stone-400",
-        "hover:bg-stone-300",
-        "focus:bg-stone-600",
-      );
+      classes.push("bg-stone-400", "hover:bg-stone-300", "focus:bg-stone-600");
       break;
   }
 
@@ -158,15 +133,17 @@ export const Button: FC<Props> = ({
   color,
   children,
   size,
+  disabled,
 }: Props) => {
   const theme = useContext(ThemeContext);
   const bgColor = color ?? theme.primary;
-  const textSize = size ?? "base"
+  const textSize = size ?? "base";
 
   return (
     <button
       className={getClasses(bgColor, textSize)}
       onClick={onClick}
+      disabled={disabled}
     >
       {children}
     </button>
